@@ -1,21 +1,9 @@
 {% extends "base.html" %}
 {% block title %}{{ SITENAME }} - Tags{% endblock %}
 {% block content %}
-<script src="{{ SITEURL }}/theme/jqcloud.min.js"></script>
-<link href="{{ SITEURL }}/theme/jqcloud.min.css" rel="stylesheet">
-<script>
-    var words = [];
-    {% for tag, articles in tags|sort %}
-        words.push({text: "{{tag}}", weight: Math.random(), link: '{{ SITEURL }}/{{ tag.url }}'});
-    {% endfor %}
-    $(function() {
-        $("#tagcloud").jQCloud(words, {
-            autoResize: true
-        }); 
-    });
-</script>
-<section id="content" class="body">    
-    <h1 class="content-title">Tags</h1>
-	<div id="tagcloud" style="width: 80%; height: 500px; align-self: center;"></div>
-</section>
+<ul>
+{% for tag, articles in tags|sort %}
+    <li><a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a></li>
+{% endfor %}
+</ul>
 {% endblock %}
