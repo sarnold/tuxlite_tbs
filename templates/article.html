@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ SITENAME }} - {{ article.title }}{% endblock %}
+{% block content %}
+    <div class='article'>
+        <div class="content-title">
+            <h1>{{ article.title }}</h1>
+            {% include "metadata.html" %}
+        </div>
+
+		<hr />
+
+		{% if article.toc %}
+			<nav class="toc">
+			{{ article.toc }}
+			</nav>
+
+			<hr />
+
+		{% endif %}
+
+        <div>{{ article.content }}</div>
+	
+        <hr />
+
+	{% include "twitter.html" %}
+    {% include "gitalk.html" %}
+    </div>
+{% endblock %}
